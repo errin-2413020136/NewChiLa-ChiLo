@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Panduan Setup Lokal & Pembagian Folder
+    url: https://github.com/errin-2413020136/NewChiLa-ChiLo/blob/develop/README.md
+    about: Baca panduan instalasi Laravel lokal dan aturan area kerja sebelum mengambil tugas.

@@ -1,0 +1,50 @@
+name: 🐛 Laporan Bug / Error
+description: Melaporkan error, tampilan rusak, atau logika sistem yang tidak sesuai
+title: "[BUG] Deskripsi Singkat Error"
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: Area Terdampak
+      options:
+        - Frontend (UI / Blade / JS / CSS)
+        - Backend (Controller / Query / Validasi)
+        - Database (Migration / Seeder)
+        - DevOps (CI/CD / Server / Env)
+    validations:
+      required: true
+
+  - type: textarea
+    id: bug_description
+    attributes:
+      label: Apa yang Terjadi?
+      description: Jelaskan bug atau pesan error yang muncul secara jelas
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Langkah untuk Mereproduksi Error (Steps to Reproduce)
+      placeholder: |
+        1. Login sebagai role user
+        2. Buka halaman '/dashboard/orders'
+        3. Klik tombol 'Simpan' tanpa mengisi catatan
+        4. Muncul error 500 Internal Server Error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Perilaku yang Diharapkan
+      placeholder: Seharusnya muncul pesan validasi 'Catatan wajib diisi' tanpa error 500.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_screenshot
+    attributes:
+      label: Pesan Error Log / Screenshot
+      description: Tempelkan potongan log dari storage/logs/laravel.log atau tarik gambar ke sini

@@ -1,0 +1,59 @@
+name: ✨ Fitur Baru (Frontend / Backend)
+description: Membuat halaman UI, endpoint API, atau modul logika bisnis baru
+title: "[FEAT] Nama Fitur Singkat"
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Peran Penanggung Jawab
+      description: Pilih divisi utama yang mengerjakan tugas ini
+      options:
+        - Frontend
+        - Backend 1
+        - Backend 2
+        - Fullstack (FE + BE)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioritas
+      options:
+        - 🔴 Tinggi (Blocker / Inti)
+        - 🟡 Sedang (Fitur Utama)
+        - 🟢 Rendah (Tambahan / Minor)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Deskripsi Fitur & Tujuan
+      description: Jelaskan alur fitur dari sudut pandang pengguna atau sistem
+      placeholder: Contoh - Pengguna dapat mengunggah bukti pembayaran melalui form checkout dan status pesanan berubah menjadi 'Menunggu Verifikasi'.
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical_specs
+    attributes:
+      label: Spesifikasi Teknis (Database / Endpoint / Komponen UI)
+      description: Tuliskan kebutuhan tabel, route, validasi, atau referensi desain
+      placeholder: |
+        - Route: POST /api/payments
+        - Tabel: payments (id, order_id, proof_path, status)
+        - UI: Halaman resources/views/checkout/payment.blade.php
+
+  - type: checkboxes
+    id: acceptance_criteria
+    attributes:
+      label: Kriteria Selesai (Acceptance Criteria)
+      options:
+        - label: Fitur berjalan sesuai alur tanpa error di local
+          required: true
+        - label: Validasi input (Form Request) dan penanganan error sudah ditangani
+        - label: Migration & Seeder sudah dites dengan php artisan migrate:fresh --seed
+        - label: Tampilan responsif (mobile & desktop) - khusus Frontend
+        - label: Unit / Feature test sudah dibuat dan lolos php artisan test
