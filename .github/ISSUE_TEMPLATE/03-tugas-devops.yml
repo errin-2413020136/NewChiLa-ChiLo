@@ -1,0 +1,34 @@
+name: ⚙️ Tugas DevOps & Konfigurasi
+description: Setup server, CI/CD workflow, environment, atau optimasi deployment
+title: "[DEVOPS] Nama Konfigurasi / Infrastruktur"
+labels: ["devops"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategori Tugas
+      options:
+        - GitHub Actions / CI-CD
+        - Konfigurasi Server / Hosting
+        - Environment (.env.example) & Secrets
+        - Keamanan & Backup Database
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: Detail Pekerjaan
+      description: Jelaskan perubahan konfigurasi atau kebutuhan server yang harus disiapkan
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist Keamanan & Verifikasi
+      options:
+        - label: Tidak ada kredensial/password sensitif yang tertulis hardcode di repositori
+          required: true
+        - label: File .env.example sudah diperbarui (jika ada variabel baru)
+        - label: Pipeline CI/CD berjalan hijau di tab GitHub Actions
